@@ -11,14 +11,13 @@ Elm は高品質なWebフロントエンド開発を可能にするためのプ�
 ・型定義がある -> 実行時エラーが出ない。  
 
 そもそも純粋関数とは  
-・外部の変数や状態に出力が依存しないもの  
-・1つの入力に対し常に出力が同じであるもの  
+・外部の変数や状態に出力が依存しないもの(1つの入力に対し常に出力が同じであるもの  )  
 ・副作用（外部の変数や状態に変化を及ぼすこと）が発生しない
 
 →乱数や時間取得などはElm内で書くことはできない
 
 ### じゃあ乱数使いたいときってどうするの・・？  
-Elm Runtime に処理を依頼する。  
+ElmRuntimeに処理を依頼する。  
 ElmRuntimeが乱数の処理を行うことで、Elmは純粋関数型として成立する  
 
 似たような考え方がReduxのredux-saga
@@ -31,9 +30,21 @@ https://qiita.com/mather314/items/1d5917b2b9f415d18372
 
 ### Tips
 #### グローバルのpathを汚染せずにelm CLIを動かす方法
-elm CLIをダウンロードする際にマシンのグローバルpathに`elm`をインストールしなくてはならないのか
+elm CLI自体はelmがnode_modulesにあればnpxで動かせる。（`npx elm reactor`）
+が、VSCode上で型チェックなどを行う都合上、elmのbinをVSCodeに参照させる必要がある。
+手っ取り早いのはグローバルのpathにelmを通すこと
 ```bash
 npm i -g elm
 ```
-elm CLI自体はelmがnode_modulesにあれば動かせる。（`npx elm reactor`）
-が、VSCode上で型チェックなどを行う都合上、elmをVSCodeが読み取れる必要があり、手っ取り早い
+
+グローバルのpathを汚染したくない場合は `.vscode/settings.json` に以下を設定し、
+```json
+{
+    "elm.compiler": "./node_modules/.bin/elm",
+    "elm.makeCommand": "./node_modules/.bin/elm-make"
+}
+```
+ローカルのnode_modulesにelmをinstallすればVSCodeがnode_modules内のelmを見てくれる。
+```bash
+npm i elm
+```
